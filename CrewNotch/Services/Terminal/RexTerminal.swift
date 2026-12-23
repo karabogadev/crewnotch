@@ -14,24 +14,29 @@ import Foundation
 nonisolated enum RexTerminal {
     static let bundleIdentifier = "com.superlogical.rex"
 
+    /// Rex's command line tool. Always run it from here, never from a path in
+    /// the process list: a process can claim any name there.
+    static let tool = FileManager.default.homeDirectoryForCurrentUser.path
+        + "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+
     static func isServer(_ command: String) -> Bool {
         command.hasSuffix("/Rex Server.app/Contents/MacOS/rex")
     }
 
     /// Shows the tab and pane `pid` runs in. Rex must be in front: it ignores
-    /// tab actions otherwise. `rex` is the server's executable, which is also
-    /// Rex's command line tool.
-    static func showPane(ofProcess pid: Int, rex: String) async {
+    /// tab actions otherwise.
+    static func showPane(ofProcess pid: Int) async {
         let shell = ProcessExecutor.shared
         guard let process = await shell.runOrNil("/bin/ps", arguments: ["eww", "-o", "command=", "-p", String(pid)]),
               let block = block(inEnvironment: process) else { return }
 
         func layout() async -> Layout? {
-            await shell.runOrNil(rex, arguments: ["session", "inspect", block, "--json"])
+            await shell.runOrNil(tool, arguments: ["session", "inspect", block, "--json"])
                 .flatMap { try? JSONDecoder().decode(Layout.self, from: Data($0.utf8)) }
         }
 
         guard var current = await layout(),
+              current.session_id.wholeMatch(of: /session:[0-9a-f-]+/) != nil,
               await tell("show (first session whose id ends with \"\(current.session_id)\")") else { return }
         // Each step tells the server what the app shows now, so look again after it.
         for _ in 0..<6 {

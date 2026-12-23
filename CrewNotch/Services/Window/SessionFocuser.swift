@@ -36,7 +36,7 @@ enum SessionFocuser {
         guard let terminalPid = ProcessTreeBuilder.shared.findTerminalPid(forProcess: pid, tree: tree) else { return }
         if let command = tree[terminalPid]?.command, RexTerminal.isServer(command) {
             await openApp(RexTerminal.bundleIdentifier)
-            await RexTerminal.showPane(ofProcess: pid, rex: command)
+            await RexTerminal.showPane(ofProcess: pid)
         } else if let app = NSRunningApplication(processIdentifier: pid_t(terminalPid)) {
             await bringToFront(app)
         }
