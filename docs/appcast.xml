@@ -3,6 +3,22 @@
     <channel>
         <title>CrewNotch</title>
         <item>
+            <title>1.6.1</title>
+            <pubDate>Wed, 23 Dec 2026 23:56:56 +0300</pubDate>
+            <link>https://karabogadev.github.io/crewnotch/</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Fixes
+
+- **The arrow opens your agent again.** The arrow on a session, a double-click on its row and a click on a "Finished" banner could do nothing, because macOS turned the request down while CrewNotch was in the background. They now bring the agent's app or terminal forward every time, including DeepSeek Harness and Cursor.
+- **Rex is supported.** For agents running in the Rex terminal, the arrow brings Rex forward and goes straight to the agent's own tab and pane. macOS asks once whether CrewNotch may control Rex; allow it so CrewNotch can choose the tab.
+
+]]></description>
+            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.1/CrewNotch-1.6.1.dmg" length="6143368" type="application/octet-stream" sparkle:edSignature="dFKgHTBFiY9Av+hXUGC3xzIUN3zolgnur3lVG+E3jUGge2Ltp9K4jxCrXQuFx63qpSI8UuxJXqPcvBJgMuuDDQ=="/>
+        </item>
+        <item>
             <title>1.6.0</title>
             <pubDate>Wed, 23 Dec 2026 23:06:16 +0300</pubDate>
             <link>https://karabogadev.github.io/crewnotch/</link>
@@ -47,23 +63,6 @@ Tired of clicking Allow? There's a new shield at the top left of the notch panel
 
 ]]></description>
             <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.5.0/CrewNotch-1.5.0.dmg" length="6095077" type="application/octet-stream" sparkle:edSignature="i/ynBzrqKgWdhi9Sd/o+9P/OZt63FWbMvl1NubglL5SIthdaBeNnCt4rou64Fo5zQqxoEsqX5TwFvbjQDzASAQ=="/>
-        </item>
-        <item>
-            <title>1.4.2</title>
-            <pubDate>Sun, 01 Nov 2026 21:14:29 +0300</pubDate>
-            <link>https://karabogadev.github.io/crewnotch/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>16</sparkle:version>
-            <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## No more keychain prompts for Claude usage
-
-macOS kept asking to let CrewNotch read "Claude Code-credentials", even after you chose Always Allow. Claude Code rewrites that keychain item every time it refreshes its sign-in, and each rewrite dropped CrewNotch's permission.
-
-CrewNotch now reads the sign-in the same way Claude Code does, through the system's `security` tool. That tool is already allowed to read the item, so macOS doesn't ask and no new permission is granted. As before, the sign-in is only read, never changed.
-
-]]></description>
-            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.4.2/CrewNotch-1.4.2.dmg" length="6029586" type="application/octet-stream" sparkle:edSignature="72GwZ4bnulDmNMBdEEWL/iQfe+GvZI4TmAMo7rBb2L0g8Irkv7GqCitBQjRnxhb0ermaC1y64Qm/QLawerhYDA=="/>
         </item>
     </channel>
 </rss>
