@@ -4586,6 +4586,180 @@
         }
       }
     },
+    "Auto-approve": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动批准"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動承認"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने-आप मंज़ूरी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprobación automática"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approbation automatique"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprovação automática"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik onay"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоодобрение"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموافقة التلقائية"
+          }
+        }
+      }
+    },
+    "Auto-approve is on: every request is allowed without asking, risky commands too. Questions and plans still wait for you. Click to turn off.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动批准已开启：所有请求都会直接允许，不再询问，包括有风险的命令。提问和计划仍会等待你处理。点按以关闭。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動承認はオンです: 危険なコマンドも含め、すべてのリクエストを確認なしで許可します。質問とプランは引き続きあなたの回答を待ちます。クリックするとオフになります。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने-आप मंज़ूरी चालू है: हर अनुरोध को बिना पूछे अनुमति मिलती है, जोखिम भरे कमांड को भी। सवाल और प्लान अब भी आपका इंतज़ार करते हैं। बंद करने के लिए क्लिक करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La aprobación automática está activada: todas las solicitudes se permiten sin preguntar, también los comandos arriesgados. Las preguntas y los planes siguen esperándote. Haz clic para desactivarla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’approbation automatique est activée : toutes les demandes sont autorisées sans poser de question, même les commandes risquées. Les questions et les plans vous attendent toujours. Cliquez pour désactiver."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A aprovação automática está ativada: todas as solicitações são permitidas sem perguntar, inclusive comandos arriscados. Perguntas e planos continuam esperando por você. Clique para desativar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik onay açık: riskli komutlar dahil her isteğe sormadan izin verilir. Sorular ve planlar yine seni bekler. Kapatmak için tıkla."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоодобрение включено: все запросы разрешаются без вопросов, включая рискованные команды. Вопросы и планы по-прежнему ждут вас. Нажмите, чтобы выключить."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموافقة التلقائية مفعّلة: يُسمح بكل الطلبات دون سؤال، بما فيها الأوامر الخطرة. تظل الأسئلة والخطط بانتظارك. انقر للإيقاف."
+          }
+        }
+      }
+    },
+    "Auto-approve: allow every request without asking, risky commands too": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动批准：不再询问，直接允许所有请求，包括有风险的命令"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動承認: 危険なコマンドも含め、すべてのリクエストを確認なしで許可します"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने-आप मंज़ूरी: हर अनुरोध को बिना पूछे अनुमति दें, जोखिम भरे कमांड को भी"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprobación automática: permite todas las solicitudes sin preguntar, también los comandos arriesgados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approbation automatique : autorise toutes les demandes sans poser de question, même les commandes risquées"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprovação automática: permite todas as solicitações sem perguntar, inclusive comandos arriscados"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik onay: riskli komutlar dahil her isteğe sormadan izin ver"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоодобрение: разрешать все запросы без вопросов, включая рискованные команды"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموافقة التلقائية: السماح بكل الطلبات دون سؤال، بما فيها الأوامر الخطرة"
+          }
+        }
+      }
+    },
     "Auto-detect": {
       "localizations": {
         "ar": {

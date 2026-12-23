@@ -24,7 +24,7 @@ enum ApprovalActions {
             if always, let suggestions = permission.suggestions {
                 response.updatedPermissions = suggestions
             }
-            deliver(response, for: permission, sessionId: sessionId,
+            deliver(response, for: permission.toolUseId, sessionId: sessionId,
                     then: .permissionApproved(sessionId: sessionId, toolUseId: permission.toolUseId))
         }
     }
@@ -32,7 +32,7 @@ enum ApprovalActions {
     static func deny(sessionId: String, toolUseId: String?, reason: String? = nil) {
         Task {
             guard let permission = await pendingPermission(sessionId, expected: toolUseId) else { return }
-            deliver(HookResponse(decision: "deny", reason: reason), for: permission, sessionId: sessionId,
+            deliver(HookResponse(decision: "deny", reason: reason), for: permission.toolUseId, sessionId: sessionId,
                     then: .permissionDenied(sessionId: sessionId, toolUseId: permission.toolUseId, reason: reason))
         }
     }
@@ -47,7 +47,7 @@ enum ApprovalActions {
             input["answers"] = AnyCodable(answers)
             var response = HookResponse(decision: "allow", reason: nil)
             response.updatedInput = input
-            deliver(response, for: permission, sessionId: sessionId,
+            deliver(response, for: permission.toolUseId, sessionId: sessionId,
                     then: .permissionApproved(sessionId: sessionId, toolUseId: permission.toolUseId))
         }
     }
@@ -65,11 +65,34 @@ enum ApprovalActions {
         AppSettings.offerAlwaysAllow && permission.suggestionSummary != nil && permission.riskWarnings(cwd: cwd).isEmpty
     }
 
+    // MARK: - Auto-approve
+
+    /// Tools that wait for your input rather than your permission. Claude Code
+    /// ignores a bare "allow" for them, so they always reach you.
+    private nonisolated static let needsYourInput: Set<String> = ["AskUserQuestion", "ExitPlanMode"]
+
+    /// Whether a request is allowed without asking, risky ones included.
+    nonisolated static func approvesAutomatically(_ event: HookEvent) -> Bool {
+        AppSettings.autoApprove && !needsYourInput.contains(event.tool ?? "")
+    }
+
+    /// Allows what is already waiting; call when auto-approve is turned on.
+    static func approveWaiting() {
+        HookSocketServer.shared.pendingRequests { requests in
+            Task { @MainActor in
+                for request in requests where approvesAutomatically(request) {
+                    guard let toolUseId = request.toolUseId else { continue }
+                    deliver(HookResponse(decision: "allow", reason: nil), for: toolUseId, sessionId: request.sessionId,
+                            then: .permissionApproved(sessionId: request.sessionId, toolUseId: toolUseId))
+                }
+            }
+        }
+    }
+
     // MARK: - Helpers
 
     /// Sends the answer; the session only moves on once the hook really got it.
-    private static func deliver(_ response: HookResponse, for permission: PermissionContext, sessionId: String, then event: SessionEvent) {
-        let toolUseId = permission.toolUseId
+    private static func deliver(_ response: HookResponse, for toolUseId: String, sessionId: String, then event: SessionEvent) {
         HookSocketServer.shared.respondToPermission(toolUseId: toolUseId, response: response) { delivered in
             Task {
                 await SessionStore.shared.process(

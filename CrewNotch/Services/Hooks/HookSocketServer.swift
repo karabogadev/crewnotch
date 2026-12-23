@@ -401,6 +401,18 @@ class HookSocketServer {
         return pendingPermissions[toolUseId].map { ($0.event, $0.receivedAt) }
     }
 
+    /// Every request still waiting, oldest first. Read on the server's queue, so
+    /// one that is just coming in is either listed or sees the current settings.
+    func pendingRequests(_ completion: @escaping @Sendable ([HookEvent]) -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.permissionsLock.lock()
+            let requests = self.pendingPermissions.values.sorted { $0.receivedAt < $1.receivedAt }.map(\.event)
+            self.permissionsLock.unlock()
+            completion(requests)
+        }
+    }
+
     /// Cancel a specific pending permission by toolUseId (when tool completes via terminal approval)
     func cancelPendingPermission(toolUseId: String) {
         queue.async { [weak self] in
@@ -587,6 +599,16 @@ class HookSocketServer {
             return
         }
 
+        if event.expectsResponse && ApprovalActions.approvesAutomatically(event) {
+            // Allowed before it becomes a request: nothing to show, no sound, and
+            // no tool_use_id needed (its cache entry is still used up, so the
+            // next identical call pairs with its own id)
+            if event.toolUseId == nil { _ = popCachedToolUseId(event: event) }
+            let delivered = send(HookResponse(decision: "allow", reason: nil), to: clientSocket)
+            logger.info("Auto-approved \(event.tool ?? "?", privacy: .public) for \(event.sessionId.prefix(8), privacy: .public) (delivered: \(delivered, privacy: .public))")
+            return
+        }
+
         if event.expectsResponse {
             let toolUseId: String
             if let eventToolUseId = event.toolUseId {
@@ -640,22 +662,23 @@ class HookSocketServer {
         }
         permissionsLock.unlock()
 
-        guard let data = try? JSONEncoder().encode(response) else {
-            close(pending.clientSocket)
-            return false
-        }
-
         let age = Date().timeIntervalSince(pending.receivedAt)
         logger.info("Sending response: \(decision, privacy: .public) for \(pending.sessionId.prefix(8), privacy: .public) tool:\(toolUseId.prefix(12), privacy: .public) (age: \(String(format: "%.1f", age), privacy: .public)s)")
+        return send(response, to: pending.clientSocket)
+    }
+
+    /// Sends the answer and closes the hook's socket. Returns whether all of it went out.
+    private func send(_ response: HookResponse, to clientSocket: Int32) -> Bool {
+        defer { close(clientSocket) }
+        guard let data = try? JSONEncoder().encode(response) else { return false }
 
         // The socket is non-blocking; a short write would leave the hook with half an answer
-        let flags = fcntl(pending.clientSocket, F_GETFL)
-        _ = fcntl(pending.clientSocket, F_SETFL, flags & ~O_NONBLOCK)
+        let flags = fcntl(clientSocket, F_GETFL)
+        _ = fcntl(clientSocket, F_SETFL, flags & ~O_NONBLOCK)
         let written = data.withUnsafeBytes { bytes -> Int in
             guard let baseAddress = bytes.baseAddress else { return -1 }
-            return write(pending.clientSocket, baseAddress, data.count)
+            return write(clientSocket, baseAddress, data.count)
         }
-        close(pending.clientSocket)
         if written != data.count {
             logger.error("Write failed with errno: \(errno)")
             return false

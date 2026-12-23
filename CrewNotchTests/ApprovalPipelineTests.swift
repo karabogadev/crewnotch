@@ -6,6 +6,7 @@
 //  and the hook prints the decision in the agent's own format.
 //
 
+import Combine
 import Foundation
 import Testing
 @testable import CrewNotch
@@ -166,6 +167,78 @@ extension EndToEnd {
 
                 #expect(try await hook.finish(within: .seconds(3)) == "")
                 #expect(!request.canRespond)
+            }
+        }
+
+        @Test("Auto-approve allows even a risky command without showing a request", arguments: ["claude", "codex"])
+        func autoApprove(agent: String) async throws {
+            try await Pipeline.with(FeatureKeys.autoApprove, true) {
+                let session = AgentSession(agent)
+                let command = ["command": "sudo rm -rf build"]
+                try await session.send("PreToolUse", ["tool_name": "Bash", "tool_input": command, "tool_use_id": "toolu_auto"])
+                var requestsSeen = 0
+                let watcher = SessionStore.shared.sessionsPublisher.sink { sessions in
+                    if sessions.contains(where: { $0.sessionId == session.sessionId && $0.phase.isWaitingForApproval }) { requestsSeen += 1 }
+                }
+                defer { watcher.cancel() }
+
+                let hook = try session.hook("PermissionRequest", ["tool_name": "Bash", "tool_input": command])
+
+                #expect(try await decisionPrinted(by: hook)["behavior"] as? String == "allow")
+                try await Pipeline.letSettle()
+                #expect(requestsSeen == 0)
+                #expect(await session.state?.phase == .processing)
+            }
+        }
+
+        @Test("Auto-approve needs no PreToolUse to pair the request with")
+        func autoApproveUnpaired() async throws {
+            try await Pipeline.with(FeatureKeys.autoApprove, true) {
+                let hook = try AgentSession("claude").hook("PermissionRequest", ["tool_name": "Bash", "tool_input": Self.bash])
+                #expect(try await decisionPrinted(by: hook)["behavior"] as? String == "allow")
+            }
+        }
+
+        @Test("Questions and plans still wait for the user", arguments: ["AskUserQuestion", "ExitPlanMode"])
+        func autoApproveLeavesInput(tool: String) async throws {
+            try await Pipeline.with(FeatureKeys.autoApprove, true) {
+                let session = AgentSession("claude")
+                let (hook, request) = try await ask(session, tool: tool, input: ["plan": "Ship it"], suggestions: nil)
+                #expect(request.toolName == tool)
+
+                ApprovalActions.deny(sessionId: session.sessionId, toolUseId: request.toolUseId)
+                #expect(try await decisionPrinted(by: hook)["behavior"] as? String == "deny")
+            }
+        }
+
+        @Test("Turning auto-approve on answers what is already waiting")
+        func autoApproveWaiting() async throws {
+            let session = AgentSession("claude")
+            let (first, _) = try await ask(session)
+            // A second call of the same turn, waiting behind the first
+            let input = ["command": "npm run lint"]
+            try await session.send("PreToolUse", ["tool_name": "Bash", "tool_input": input, "tool_use_id": "toolu_second"])
+            let second = try session.hook("PermissionRequest", ["tool_name": "Bash", "tool_input": input])
+            await Pipeline.waitFor(session.sessionId) { $0?.activePermission?.toolUseId == "toolu_second" }
+
+            try await Pipeline.with(FeatureKeys.autoApprove, true) {
+                ApprovalActions.approveWaiting()
+
+                for hook in [first, second] {
+                    let decision = try await decisionPrinted(by: hook)
+                    #expect(decision["behavior"] as? String == "allow")
+                }
+                await session.waitForPhase(.processing)
+            }
+        }
+
+        @Test("Auto-approve does nothing while answering from the notch is off")
+        func autoApproveNeedsApprovals() async throws {
+            try await Pipeline.with(FeatureKeys.autoApprove, true) {
+                try await Pipeline.with(Pipeline.approveFromNotch, false) {
+                    let hook = try AgentSession("claude").hook("PermissionRequest", ["tool_name": "Bash", "tool_input": Self.bash])
+                    #expect(try await hook.finish(within: .seconds(3)) == "")
+                }
             }
         }
 

@@ -34,6 +34,7 @@ enum Pipeline {
     static let baseline: [String: Any] = [
         approveFromNotch: true,
         FeatureKeys.showCommandSessions: true,
+        FeatureKeys.autoApprove: false,
     ]
 
     private static var monitor: SessionMonitor?

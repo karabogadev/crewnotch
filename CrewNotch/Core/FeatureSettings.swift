@@ -16,6 +16,7 @@ nonisolated enum FeatureKeys {
     static let warnRiskyCommands = "warnRiskyCommands"
     static let offerAlwaysAllow = "offerAlwaysAllow"
     static let answerQuestionsInNotch = "answerQuestionsInNotch"
+    static let autoApprove = "autoApprove"
 
     // Keyboard
     static let hotkey = "notchHotkey"
@@ -131,6 +132,8 @@ extension AppSettings {
     static var warnRiskyCommands: Bool { bool(FeatureKeys.warnRiskyCommands, default: true) }
     static var offerAlwaysAllow: Bool { bool(FeatureKeys.offerAlwaysAllow, default: true) }
     static var answerQuestionsInNotch: Bool { bool(FeatureKeys.answerQuestionsInNotch, default: true) }
+    /// Allow every request without asking, until it's turned off.
+    static var autoApprove: Bool { bool(FeatureKeys.autoApprove, default: false) }
 
     // MARK: Keyboard
 

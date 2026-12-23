@@ -24,6 +24,7 @@ You run Claude Code in one terminal, Codex in another, Cursor and Antigravity in
 - **Every agent in one place.** Claude Code, Codex, Cursor, Gemini CLI, Antigravity, DeepSeek Harness, OpenCode, Copilot CLI, Grok and Kiro. Each one shows up with its own logo.
 - **Working, done, needs you, at a glance.** The closed notch shows the agent that matters most right now, plus a status mark: working, finished or waiting on you.
 - **Approve from the notch, knowing what you approve.** Allow or deny Claude Code, Codex and OpenCode requests without switching windows. You see the whole command or the diff first. Deleting files, force-pushing, `sudo` and similar requests get a red warning. **Always** saves the rule the agent suggests so it stops asking.
+- **Auto-approve, when you want it.** The shield at the top left of the panel allows every Claude Code, Codex and OpenCode request without asking, risky commands included, until you turn it off. Questions and plans still wait for you. It's off by default.
 - **Answer questions in the notch.** When Claude Code asks you to pick an option, click it, tick several, or type your own answer.
 - **Keyboard first.** A global shortcut (⌃⌥N by default) opens the notch. Then ⌘↩ allows, ⌘⇧↩ always allows, ⌘⌫ denies, 1–9 picks an answer and ⎋ closes.
 - **More in every row.** The git branch, how full the context window is (Claude Code, Codex), the agent's own to-do progress (*3/7 · Writing tests*), and a heads-up when a working session has gone quiet.
@@ -79,7 +80,7 @@ flowchart LR
 ```
 
 - **One small hook script.** Every hook-based agent runs `~/.crewnotch/bin/crewnotch-hook.py --agent <name>`. The script turns that agent's events into the same few states (working, finished, needs you) and sends them to the app over a local socket.
-- **Observe-only.** If CrewNotch isn't running, or anything goes wrong, the hook exits quietly and your agent carries on as if it weren't there. Hooks never change an agent's behavior, apart from an approval or answer you give from the notch.
+- **Observe-only.** If CrewNotch isn't running, or anything goes wrong, the hook exits quietly and your agent carries on as if it weren't there. Hooks never change an agent's behavior, apart from an approval or answer you give from the notch, or Auto-approve while you have it on.
 - **Careful with your config.** CrewNotch only adds or removes its own entries. Your settings and other tools' hooks stay exactly as they were.
 - **Local socket only.** The socket lives in a folder only your user can access, and the hook refuses to talk to a socket owned by anyone else.
 

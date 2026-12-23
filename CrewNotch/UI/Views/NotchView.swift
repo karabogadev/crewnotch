@@ -29,6 +29,7 @@ struct NotchView: View {
     @AppStorage(AppearanceKeys.idleNotch) private var idleNotch: IdleNotchBehavior = .hide
     @AppStorage("usagePercentMode") private var usagePercentMode: UsagePercentMode = .used
     @AppStorage(AppearanceKeys.accentMode) private var accent: AccentMode = .full
+    @AppStorage("approveFromNotch") private var approveFromNotch = true
     @State private var previousPendingIds: Set<String> = []
     @State private var previousWaitingForInputIds: Set<String> = []
     // Keyed by sessionId, not stableId: the pid in stableId can change between
@@ -389,24 +390,42 @@ struct NotchView: View {
 
     // MARK: - Opened Header Content
 
+    /// Width of the opened header left of the camera housing (nil without one)
+    private var roomLeftOfCamera: CGFloat? {
+        viewModel.hasPhysicalNotch ? max(0, (notchSize.width - closedNotchSize.width) / 2 - 12) : nil
+    }
+
     @ViewBuilder
     private var openedHeaderContent: some View {
         HStack(spacing: 12) {
             let summary = crewSummary
             HStack(spacing: 8) {
-                Text(summary.total)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.ink.opacity(0.9))
-                if let detail = summary.detail {
-                    Text(detail)
+                if approveFromNotch {
+                    // Its glyph, not its frame, lines up with the rows below
+                    AutoApproveButton()
+                        .padding(.horizontal, -5)
+                }
+                let detail = summary.detail.map {
+                    Text($0)
                         .fontWeight(.medium)
                         .foregroundColor(summary.isRequest ? accent.attentionColor : .ink.opacity(0.5))
+                }
+                // In a narrow panel the count gives way, so the status stays clear of the camera
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        Text(summary.total)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.ink.opacity(0.9))
+                        detail
+                    }
+                    detail
                 }
             }
             .font(.system(size: 12))
             .monospacedDigit()
             .lineLimit(1)
             .padding(.leading, 8)
+            .frame(maxWidth: roomLeftOfCamera, alignment: .leading)
 
             Spacer()
 
