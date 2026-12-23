@@ -128,7 +128,7 @@ enum TerminalMessenger {
 
     // MARK: - Running
 
-    private static func run(_ source: String) async -> Bool {
+    static func run(_ source: String) async -> Bool {
         await withCheckedContinuation { continuation in
             scriptQueue.async {
                 var error: NSDictionary?

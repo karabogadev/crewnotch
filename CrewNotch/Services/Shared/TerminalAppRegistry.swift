@@ -24,6 +24,7 @@ struct TerminalAppRegistry: Sendable {
         "Rio",
         "Contour",
         "omux",
+        "Rex Server",     // Rex's shells run under it, see RexTerminal
         "foot",
         "st",
         "urxvt",

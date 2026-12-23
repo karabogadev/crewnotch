@@ -158,7 +158,7 @@ class NotchWindowController: NSWindowController {
         previousApp = nil
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
             let ownWindowShown = NSApp.windows.contains { $0.isVisible && $0.styleMask.contains(.titled) }
-            guard NSApp.isActive, !ownWindowShown, !app.isTerminated else { return }
+            guard NSApp.isActive, !SessionFocuser.isFocusing, !ownWindowShown, !app.isTerminated else { return }
             app.activate()
         }
     }

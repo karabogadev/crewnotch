@@ -14,9 +14,15 @@ enum SessionFocuser {
         !session.agent.isTerminalAgent || session.pid != nil
     }
 
+    /// While set, a closing panel must not hand focus back to the previous app.
+    private(set) static var isFocusing = false
+
     static func focus(_ session: SessionState) async {
+        isFocusing = true
+        defer { isFocusing = false }
+
         if !session.agent.isTerminalAgent {
-            activateApp(for: session)
+            await openApp(for: session)
             return
         }
         guard let pid = session.pid else { return }
@@ -27,8 +33,12 @@ enum SessionFocuser {
         }
 
         let tree = ProcessTreeBuilder.shared.buildTree()
-        if let terminalPid = ProcessTreeBuilder.shared.findTerminalPid(forProcess: pid, tree: tree) {
-            NSRunningApplication(processIdentifier: pid_t(terminalPid))?.activate()
+        guard let terminalPid = ProcessTreeBuilder.shared.findTerminalPid(forProcess: pid, tree: tree) else { return }
+        if let command = tree[terminalPid]?.command, RexTerminal.isServer(command) {
+            await openApp(RexTerminal.bundleIdentifier)
+            await RexTerminal.showPane(ofProcess: pid, rex: command)
+        } else if let app = NSRunningApplication(processIdentifier: pid_t(terminalPid)) {
+            await bringToFront(app)
         }
     }
 
@@ -42,17 +52,28 @@ enum SessionFocuser {
         return await TerminalVisibilityDetector.isSessionFocused(sessionPid: pid)
     }
 
-    private static func activateApp(for session: SessionState) {
+    private static func openApp(for session: SessionState) async {
         let identifiers = session.agent.appBundleIdentifiers(surface: session.sourceApp)
-        for identifier in identifiers {
-            if let app = NSRunningApplication.runningApplications(withBundleIdentifier: identifier).first {
-                app.activate()
-                return
-            }
+        let running = identifiers.first { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty }
+        if let identifier = running ?? identifiers.first { await openApp(identifier) }
+    }
+
+    private static func openApp(_ identifier: String) async {
+        if let app = NSRunningApplication.runningApplications(withBundleIdentifier: identifier).first {
+            await bringToFront(app)
+        } else if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: identifier) {
+            await open(url)
         }
-        if let identifier = identifiers.first,
-           let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: identifier) {
-            NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
-        }
+    }
+
+    /// macOS refuses `activate()` from an app that isn't active itself, which
+    /// CrewNotch usually isn't: the panel opens on hover without taking focus.
+    /// Opening the running app brings it forward either way.
+    private static func bringToFront(_ app: NSRunningApplication) async {
+        if let url = app.bundleURL { await open(url) } else { app.activate() }
+    }
+
+    private static func open(_ url: URL) async {
+        _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
     }
 }
