@@ -3,6 +3,30 @@
     <channel>
         <title>CrewNotch</title>
         <item>
+            <title>1.6.0</title>
+            <pubDate>Wed, 23 Dec 2026 23:06:16 +0300</pubDate>
+            <link>https://karabogadev.github.io/crewnotch/</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>18</sparkle:version>
+            <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Auto-approve
+
+Tired of clicking Allow? There's a new shield at the top left of the notch panel.
+
+- **One click, no more prompts.** While it's on, CrewNotch allows every Claude Code, Codex and OpenCode request right away, and anything already waiting too. No sound, no "needs you".
+- **It really means every request.** Risky shell commands such as `rm -rf`, force-pushes and `sudo` are allowed as well, in every session and every terminal. The shield stays amber while it's on, and it stays on until you turn it off, even after a restart.
+- **Your input is still yours.** Questions from Claude Code and plans to review wait for you as before. Deny rules in Claude Code's own settings still apply.
+- **Off by default.** Nothing changes until you click the shield.
+
+## Fixes
+
+- In a narrow panel on a MacBook, the status at the top left now stays clear of the camera.
+
+]]></description>
+            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.0/CrewNotch-1.6.0.dmg" length="6120624" type="application/octet-stream" sparkle:edSignature="vQZnNEE/LDmKzjYwnnD70xpSHFmPpLzac+22mvex3cDEtmIyz8+frMqlrL2eoZ7MKl4ylSu4DmrFt/+u1UCVCw=="/>
+        </item>
+        <item>
             <title>1.5.0</title>
             <pubDate>Mon, 02 Nov 2026 09:05:41 +0300</pubDate>
             <link>https://karabogadev.github.io/crewnotch/</link>
@@ -40,25 +64,6 @@ CrewNotch now reads the sign-in the same way Claude Code does, through the syste
 
 ]]></description>
             <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.4.2/CrewNotch-1.4.2.dmg" length="6029586" type="application/octet-stream" sparkle:edSignature="72GwZ4bnulDmNMBdEEWL/iQfe+GvZI4TmAMo7rBb2L0g8Irkv7GqCitBQjRnxhb0ermaC1y64Qm/QLawerhYDA=="/>
-        </item>
-        <item>
-            <title>1.4.1</title>
-            <pubDate>Sun, 01 Nov 2026 20:49:03 +0300</pubDate>
-            <link>https://karabogadev.github.io/crewnotch/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>15</sparkle:version>
-            <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## omux support
-
-CrewNotch now recognizes [omux](https://github.com/onurozcan/omux) as a terminal.
-
-- **Click a session to bring omux forward.** CrewNotch brings the omux window to the front. It can't pick the session's tab yet, because omux doesn't offer a way for other apps to do that.
-- **No sounds or notifications when you're already looking.** While omux is the frontmost app, CrewNotch treats its sessions like those in any other terminal and stays quiet.
-- Approving from the notch works in omux like everywhere else. If you answer in the notch, omux doesn't show its own prompt.
-
-]]></description>
-            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.4.1/CrewNotch-1.4.1.dmg" length="6029643" type="application/octet-stream" sparkle:edSignature="kCXurPvdY14Vq1QgWiSpDosc1ut8AHSkkmFO6kejoBOErG54b7WrDqLraw8nCzAKJr/cg09uLbWPuTW11/MwCQ=="/>
         </item>
     </channel>
 </rss>
