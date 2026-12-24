@@ -81,6 +81,23 @@ struct TranscriptParsingTests {
         #expect(await subagentTools().map(\.id) == ["t3"])
     }
 
+    @Test("Files larger than one read come through whole")
+    func largeFile() async throws {
+        defer { cleanUp() }
+        // One line longer than a read, among many short ones
+        let long = toolResult("t0").replacingOccurrences(of: "\"ok\"", with: "\"" + String(repeating: "ü", count: 5_000_000) + "\"")
+        let many = (1...20_000).map { toolUse("t\($0)") }.joined()
+        try append(toolUse("t0") + long + many, to: agentFile)
+        let tools = await subagentTools()
+        #expect(tools.map(\.id) == (0...20_000).map { "t\($0)" })
+        #expect(tools.first?.status == .success)
+
+        try append(toolUse("t0") + long + many, to: transcript)
+        let result = await ConversationParser.shared.parseIncremental(sessionId: sessionId, cwd: folder.path)
+        #expect(result?.newMessages.count == 20_001)
+        #expect(result?.toolResults["t0"]?.content?.count == 5_000_000)
+    }
+
     @Test("An unchanged transcript has no new messages")
     func unchangedTranscript() async throws {
         defer { cleanUp() }
@@ -92,6 +109,13 @@ struct TranscriptParsingTests {
         let again = await parser.parseIncremental(sessionId: sessionId, cwd: folder.path)
         #expect(again?.newMessages.isEmpty == true)
         #expect(again?.allMessages.count == 1)
+
+        // A line still being written waits for the rest of it
+        let next = toolUse("t2")
+        try append(String(next.prefix(50)), to: transcript)
+        #expect(await parser.parseIncremental(sessionId: sessionId, cwd: folder.path)?.newMessages.isEmpty == true)
+        try append(String(next.dropFirst(50)), to: transcript)
+        #expect(await parser.parseIncremental(sessionId: sessionId, cwd: folder.path)?.newMessages.count == 1)
 
         // A result adds no message of its own, but must still be reported
         try append(toolResult("t1"), to: transcript)

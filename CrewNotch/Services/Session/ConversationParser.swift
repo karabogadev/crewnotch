@@ -137,6 +137,31 @@ actor ConversationParser {
         }
     }
 
+    /// Hands `body` every whole line from `offset` on and returns where the next
+    /// read starts; a line still being written is left for then. Goes in chunks,
+    /// because a transcript can pass 100 MB.
+    private static func readLines(of handle: FileHandle, from offset: UInt64, _ body: (Data) -> Void) -> UInt64 {
+        guard (try? handle.seek(toOffset: offset)) != nil else { return offset }
+        let newline = UInt8(ascii: "\n")
+        var next = offset
+        var pending = Data()
+        var hasMore = true
+        while hasMore {
+            hasMore = autoreleasepool {
+                guard let chunk = try? handle.read(upToCount: 4 << 20), !chunk.isEmpty else { return false }
+                pending.append(chunk)
+                guard let end = pending.lastIndex(of: newline) else { return true }
+                for line in pending[pending.startIndex..<end].split(separator: newline) {
+                    body(Data(line))
+                }
+                next += UInt64(end - pending.startIndex + 1)
+                pending = Data(pending[(end + 1)...])
+                return true
+            }
+        }
+        return next
+    }
+
     /// Summary, last message and token usage of a session's transcript.
     /// Reads only what was appended since the last call.
     func parse(sessionId: String, cwd: String) -> ConversationInfo {
@@ -151,15 +176,11 @@ actor ConversationParser {
         if size < state.offset {
             state = SummaryState()  // Rewritten: start over
         }
-        if size > state.offset, (try? handle.seek(toOffset: state.offset)) != nil,
-           let data = try? handle.readToEnd(),
-           let end = data.lastIndex(of: UInt8(ascii: "\n")) {
-            // Whole lines only: one still being written is read next time
-            for line in data[data.startIndex..<end].split(separator: UInt8(ascii: "\n")) {
-                guard let json = try? JSONSerialization.jsonObject(with: Data(line)) as? [String: Any] else { continue }
+        if size > state.offset {
+            state.offset = Self.readLines(of: handle, from: state.offset) { line in
+                guard let json = try? JSONSerialization.jsonObject(with: line) as? [String: Any] else { return }
                 consume(json, into: &state)
             }
-            state.offset += UInt64(end - data.startIndex + 1)
         }
         summaryStates[sessionFile] = state
         return state.info
@@ -356,23 +377,12 @@ actor ConversationParser {
             return []
         }
 
-        do {
-            try fileHandle.seek(toOffset: state.lastFileOffset)
-        } catch {
-            return []
-        }
-
-        guard let newData = try? fileHandle.readToEnd(),
-              let newContent = String(data: newData, encoding: .utf8) else {
-            return []
-        }
-
         state.clearPending = false
         let isIncrementalRead = state.lastFileOffset > 0
-        let lines = newContent.components(separatedBy: "\n")
         var newMessages: [ChatMessage] = []
 
-        for line in lines where !line.isEmpty {
+        let nextOffset = Self.readLines(of: fileHandle, from: state.lastFileOffset) { lineData in
+            let line = String(decoding: lineData, as: UTF8.self)
             if line.contains("<command-name>/clear</command-name>") {
                 state.messages = []
                 state.seenToolIds = []
@@ -386,12 +396,11 @@ actor ConversationParser {
                     state.lastClearOffset = state.lastFileOffset
                     Self.logger.debug("/clear detected (new), will notify UI")
                 }
-                continue
+                return
             }
 
             if line.contains("\"tool_result\"") {
-                if let lineData = line.data(using: .utf8),
-                   let json = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
+                if let json = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
                    let messageDict = json["message"] as? [String: Any],
                    let contentArray = messageDict["content"] as? [[String: Any]] {
                     let toolUseResult = json["toolUseResult"] as? [String: Any]
@@ -428,8 +437,7 @@ actor ConversationParser {
                     }
                 }
             } else if line.contains("\"type\":\"user\"") || line.contains("\"type\":\"assistant\"") {
-                if let lineData = line.data(using: .utf8),
-                   let json = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
+                if let json = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
                    let message = parseMessageLine(json, seenToolIds: &state.seenToolIds, toolIdToName: &state.toolIdToName) {
                     newMessages.append(message)
                     state.messages.append(message)
@@ -437,7 +445,7 @@ actor ConversationParser {
             }
         }
 
-        state.lastFileOffset = fileSize
+        state.lastFileOffset = nextOffset
         return newMessages
     }
 
@@ -941,15 +949,11 @@ actor ConversationParser {
         if size < state.offset {
             state = SubagentState()  // Rewritten: start over
         }
-        if size > state.offset, (try? handle.seek(toOffset: state.offset)) != nil,
-           let data = try? handle.readToEnd(),
-           let end = data.lastIndex(of: UInt8(ascii: "\n")) {
-            // Whole lines only: one still being written is read next time
-            for line in data[data.startIndex..<end].split(separator: UInt8(ascii: "\n")) {
-                guard let json = try? JSONSerialization.jsonObject(with: Data(line)) as? [String: Any] else { continue }
+        if size > state.offset {
+            state.offset = Self.readLines(of: handle, from: state.offset) { line in
+                guard let json = try? JSONSerialization.jsonObject(with: line) as? [String: Any] else { return }
                 Self.consume(json, into: &state)
             }
-            state.offset += UInt64(end - data.startIndex + 1)
         }
         subagentStates[sessionId, default: [:]][agentFile] = state
         return state.tools
