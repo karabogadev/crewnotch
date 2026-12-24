@@ -3,6 +3,23 @@
     <channel>
         <title>CrewNotch</title>
         <item>
+            <title>1.6.2</title>
+            <pubDate>Thu, 24 Dec 2026 22:43:07 +0300</pubDate>
+            <link>https://karabogadev.github.io/crewnotch/</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Fixes
+
+- **Far less CPU with long Claude Code sessions.** In a session that had run many subagents, CrewNotch read all of their transcripts again on every update and could keep a whole processor core busy. It now reads only what was added.
+- **Lighter in the background.** An unchanged session is no longer processed again every few seconds, the process list is no longer read on every agent event, and the working indicators are drawn less often.
+- **"Quiet for…" shows up for Claude Code.** The hint that an agent may be stuck never appeared for Claude Code sessions. It does now.
+
+]]></description>
+            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.2/CrewNotch-1.6.2.dmg" length="6149161" type="application/octet-stream" sparkle:edSignature="tC3BHGmx4Cn5s0ugG2UHF68khiEhAPFvmShsOBk+LC1IO7uHUa92zivY2PVgxVdjfvpqStQcHXChue5NHm+CCA=="/>
+        </item>
+        <item>
             <title>1.6.1</title>
             <pubDate>Wed, 23 Dec 2026 23:56:56 +0300</pubDate>
             <link>https://karabogadev.github.io/crewnotch/</link>
@@ -41,28 +58,6 @@ Tired of clicking Allow? There's a new shield at the top left of the notch panel
 
 ]]></description>
             <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.0/CrewNotch-1.6.0.dmg" length="6120624" type="application/octet-stream" sparkle:edSignature="vQZnNEE/LDmKzjYwnnD70xpSHFmPpLzac+22mvex3cDEtmIyz8+frMqlrL2eoZ7MKl4ylSu4DmrFt/+u1UCVCw=="/>
-        </item>
-        <item>
-            <title>1.5.0</title>
-            <pubDate>Mon, 02 Nov 2026 09:05:41 +0300</pubDate>
-            <link>https://karabogadev.github.io/crewnotch/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>17</sparkle:version>
-            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## The notch, anywhere on your monitor
-
-- **Move it along the top edge.** On an external monitor, press and hold the notch and slide it left or right. It snaps to the middle, and each monitor remembers its own spot. On a MacBook it stays on the camera, as before.
-- **See where it goes.** Settings → General now shows your displays as macOS arranges them, with the notch on the one it's shown on. Click a display to move it there, or drag the notch on a monitor. It glows for a moment so you can spot it.
-- **No more covering your tabs.** On a monitor the closed notch is now only as tall as the menu bar, so it no longer hangs over window tabs and title bars.
-
-## Fixes
-
-- Clicking a moved notch no longer opens the app menu behind it.
-- With the notch on a monitor of a different height, clicking outside the open panel now reaches the right spot.
-
-]]></description>
-            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.5.0/CrewNotch-1.5.0.dmg" length="6095077" type="application/octet-stream" sparkle:edSignature="i/ynBzrqKgWdhi9Sd/o+9P/OZt63FWbMvl1NubglL5SIthdaBeNnCt4rou64Fo5zQqxoEsqX5TwFvbjQDzASAQ=="/>
         </item>
     </channel>
 </rss>
