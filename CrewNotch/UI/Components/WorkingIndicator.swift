@@ -61,7 +61,8 @@ struct WorkingIndicatorView: View {
     }
 
     var body: some View {
-        TimelineView(.animation) { context in
+        // Runs for as long as any agent works: 30 fps, not the display's 120
+        TimelineView(.animation(minimumInterval: 1 / 30)) { context in
             let time = context.date.timeIntervalSinceReferenceDate
             content(time: time)
                 .frame(width: size * 1.2, height: size)

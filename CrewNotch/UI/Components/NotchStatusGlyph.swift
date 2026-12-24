@@ -39,7 +39,7 @@ struct AttentionPulse: View {
     var color: Color = TerminalColors.amber
 
     var body: some View {
-        TimelineView(.animation) { context in
+        TimelineView(.animation(minimumInterval: 1 / 30)) { context in
             let wave = (sin(context.date.timeIntervalSinceReferenceDate * 4.2) + 1) / 2
             RoundedRectangle(cornerRadius: size * 0.16, style: .continuous)
                 .fill(color)

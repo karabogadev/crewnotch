@@ -135,12 +135,14 @@ actor SessionStore {
         if let transcriptPath = event.transcriptPath {
             ClaudeTranscripts.register(sessionId: sessionId, path: transcriptPath)
         }
-        var session = sessions[sessionId] ?? createSession(from: event)
+        let known = sessions[sessionId]
+        var session = known ?? createSession(from: event)
         let isBackground = Self.backgroundEvents.contains(event.event)
             && (session.phase == .waitingForInput || session.phase == .idle)
 
         session.pid = event.pid
-        if let pid = event.pid {
+        // Listing every process is too slow to repeat for an agent already placed
+        if let pid = event.pid, pid != known?.pid {
             let tree = ProcessTreeBuilder.shared.buildTree()
             session.isInTmux = ProcessTreeBuilder.shared.isInTmux(pid: pid, tree: tree)
         }
@@ -150,8 +152,7 @@ actor SessionStore {
         session.lastActivity = Date()
 
         if event.status == "ended" {
-            sessions.removeValue(forKey: sessionId)
-            cancelPendingSync(sessionId: sessionId)
+            removeSession(sessionId)
             return
         }
 
@@ -472,14 +473,6 @@ actor SessionStore {
         // Subagent tools will be populated from agent file in processFileUpdated
     }
 
-    /// Parse ISO8601 timestamp string
-    private func parseTimestamp(_ timestampStr: String?) -> Date? {
-        guard let str = timestampStr else { return nil }
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        return formatter.date(from: str)
-    }
-
     // MARK: - Permission Processing
 
     private func processPermissionApproved(sessionId: String, toolUseId: String) async {
@@ -795,21 +788,13 @@ actor SessionStore {
         var toolsByAgent: [String: [SubagentToolCall]] = [:]
         for case .task(let taskResult) in structuredResults.values where !taskResult.agentId.isEmpty {
             guard toolsByAgent[taskResult.agentId] == nil else { continue }
-            let infos = await ConversationParser.shared.parseSubagentTools(
+            let tools = await ConversationParser.shared.parseSubagentTools(
                 sessionId: sessionId,
                 agentId: taskResult.agentId,
                 cwd: cwd
             )
-            guard !infos.isEmpty else { continue }
-            toolsByAgent[taskResult.agentId] = infos.map { info in
-                SubagentToolCall(
-                    id: info.id,
-                    name: info.name,
-                    input: info.input,
-                    status: info.isCompleted ? .success : .running,
-                    timestamp: parseTimestamp(info.timestamp) ?? Date()
-                )
-            }
+            guard !tools.isEmpty else { continue }
+            toolsByAgent[taskResult.agentId] = tools
         }
         return toolsByAgent
     }
@@ -1023,8 +1008,14 @@ actor SessionStore {
     // MARK: - Session End Processing
 
     private func processSessionEnd(sessionId: String) async {
+        removeSession(sessionId)
+    }
+
+    /// Forgets a session along with its parsed transcripts, which can be large
+    private func removeSession(_ sessionId: String) {
         sessions.removeValue(forKey: sessionId)
         cancelPendingSync(sessionId: sessionId)
+        Task { await ConversationParser.shared.resetState(for: sessionId) }
     }
 
     // MARK: - History Loading
@@ -1113,17 +1104,13 @@ actor SessionStore {
             guard !Task.isCancelled else { return }
 
             // Parse incrementally - only get NEW messages since last call
-            let result = await ConversationParser.shared.parseIncremental(
+            guard let result = await ConversationParser.shared.parseIncremental(
                 sessionId: sessionId,
                 cwd: cwd
-            )
+            ) else { return }
 
             if result.clearDetected {
                 await self?.process(.clearDetected(sessionId: sessionId))
-            }
-
-            guard !result.newMessages.isEmpty || result.clearDetected else {
-                return
             }
 
             let payload = FileUpdatePayload(
@@ -1176,8 +1163,7 @@ actor SessionStore {
 
         for (sessionId, session) in Array(sessions) {
             if session.phase == .ended {
-                sessions.removeValue(forKey: sessionId)
-                cancelPendingSync(sessionId: sessionId)
+                removeSession(sessionId)
                 removedSession = true
                 continue
             }
@@ -1186,8 +1172,7 @@ actor SessionStore {
                 let isRunning = isProcessRunning(pid: pid)
                 if !isRunning {
                     Self.logger.info("Process \(pid) no longer running, ending session \(sessionId.prefix(8))")
-                    sessions.removeValue(forKey: sessionId)
-                    cancelPendingSync(sessionId: sessionId)
+                    removeSession(sessionId)
                     removedSession = true
                     continue
                 }

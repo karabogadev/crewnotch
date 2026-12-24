@@ -90,6 +90,18 @@ actor ConversationParser {
         }
     }
 
+    /// Tools of each subagent transcript, keyed by session id, then file path
+    private var subagentStates: [String: [String: SubagentState]] = [:]
+
+    /// A session keeps the result of every subagent it ran, so each sync asks
+    /// for all of their files again: together they can pass a gigabyte.
+    private struct SubagentState {
+        var offset: UInt64 = 0
+        var tools: [SubagentToolCall] = []
+        var toolIndex: [String: Int] = [:]
+        var completedToolIds: Set<String> = []
+    }
+
     /// State for incremental JSONL parsing
     private struct IncrementalParseState {
         var lastFileOffset: UInt64 = 0
@@ -295,19 +307,13 @@ actor ConversationParser {
         let clearDetected: Bool
     }
 
-    /// Parse only NEW messages since last call (efficient incremental updates)
-    func parseIncremental(sessionId: String, cwd: String) -> IncrementalParseResult {
+    /// Parse only NEW messages since last call (efficient incremental updates).
+    /// Nil while the session has no transcript yet.
+    func parseIncremental(sessionId: String, cwd: String) -> IncrementalParseResult? {
         let sessionFile = Self.sessionFilePath(sessionId: sessionId, cwd: cwd)
 
         guard FileManager.default.fileExists(atPath: sessionFile) else {
-            return IncrementalParseResult(
-                newMessages: [],
-                allMessages: [],
-                completedToolIds: [],
-                toolResults: [:],
-                structuredResults: [:],
-                clearDetected: false
-            )
+            return nil
         }
 
         var state = incrementalState[sessionId] ?? IncrementalParseState()
@@ -347,18 +353,18 @@ actor ConversationParser {
         }
 
         if fileSize == state.lastFileOffset {
-            return state.messages
+            return []
         }
 
         do {
             try fileHandle.seek(toOffset: state.lastFileOffset)
         } catch {
-            return state.messages
+            return []
         }
 
         guard let newData = try? fileHandle.readToEnd(),
               let newContent = String(data: newData, encoding: .utf8) else {
-            return state.messages
+            return []
         }
 
         state.clearPending = false
@@ -450,9 +456,10 @@ actor ConversationParser {
         return incrementalState[sessionId]?.structuredResults ?? [:]
     }
 
-    /// Reset incremental state for a session (call when reloading)
+    /// Drops what was parsed for a session, once it is gone
     func resetState(for sessionId: String) {
         incrementalState.removeValue(forKey: sessionId)
+        subagentStates.removeValue(forKey: sessionId)
     }
 
     /// Check if a /clear command was detected during the last parse
@@ -920,82 +927,75 @@ actor ConversationParser {
 
     // MARK: - Subagent Tools Parsing
 
-    /// Parse subagent tools from an agent JSONL file
-    func parseSubagentTools(sessionId: String, agentId: String, cwd: String) -> [SubagentToolInfo] {
+    /// Parse subagent tools from an agent JSONL file.
+    /// Reads only what was appended since the last call.
+    func parseSubagentTools(sessionId: String, agentId: String, cwd: String) -> [SubagentToolCall] {
         guard !agentId.isEmpty else { return [] }
 
         let agentFile = Self.subagentFilePath(sessionId: sessionId, agentId: agentId, cwd: cwd)
+        guard let handle = FileHandle(forReadingAtPath: agentFile) else { return [] }
+        defer { try? handle.close() }
 
-        guard FileManager.default.fileExists(atPath: agentFile),
-              let content = try? String(contentsOfFile: agentFile, encoding: .utf8) else {
-            return []
+        var state = subagentStates[sessionId]?[agentFile] ?? SubagentState()
+        guard let size = try? handle.seekToEnd() else { return state.tools }
+        if size < state.offset {
+            state = SubagentState()  // Rewritten: start over
         }
+        if size > state.offset, (try? handle.seek(toOffset: state.offset)) != nil,
+           let data = try? handle.readToEnd(),
+           let end = data.lastIndex(of: UInt8(ascii: "\n")) {
+            // Whole lines only: one still being written is read next time
+            for line in data[data.startIndex..<end].split(separator: UInt8(ascii: "\n")) {
+                guard let json = try? JSONSerialization.jsonObject(with: Data(line)) as? [String: Any] else { continue }
+                Self.consume(json, into: &state)
+            }
+            state.offset += UInt64(end - data.startIndex + 1)
+        }
+        subagentStates[sessionId, default: [:]][agentFile] = state
+        return state.tools
+    }
 
-        var tools: [SubagentToolInfo] = []
-        var seenToolIds: Set<String> = []
-        var completedToolIds: Set<String> = []
+    /// Folds one subagent transcript line into its list of tools.
+    private static func consume(_ json: [String: Any], into state: inout SubagentState) {
+        guard let message = json["message"] as? [String: Any],
+              let blocks = message["content"] as? [[String: Any]] else { return }
 
-        for line in content.components(separatedBy: "\n") where !line.isEmpty {
-            if line.contains("\"tool_result\""),
-               let lineData = line.data(using: .utf8),
-               let json = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
-               let messageDict = json["message"] as? [String: Any],
-               let contentArray = messageDict["content"] as? [[String: Any]] {
-                for block in contentArray {
-                    if block["type"] as? String == "tool_result",
-                       let toolUseId = block["tool_use_id"] as? String {
-                        completedToolIds.insert(toolUseId)
-                    }
+        for block in blocks {
+            switch block["type"] as? String {
+            case "tool_result":
+                guard let toolId = block["tool_use_id"] as? String else { continue }
+                state.completedToolIds.insert(toolId)
+                if let index = state.toolIndex[toolId] {
+                    state.tools[index].status = .success
                 }
-            }
-        }
-
-        for line in content.components(separatedBy: "\n") where !line.isEmpty {
-            guard line.contains("\"tool_use\""),
-                  let lineData = line.data(using: .utf8),
-                  let json = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
-                  let messageDict = json["message"] as? [String: Any],
-                  let contentArray = messageDict["content"] as? [[String: Any]] else {
-                continue
-            }
-
-            for block in contentArray {
-                guard block["type"] as? String == "tool_use",
-                      let toolId = block["id"] as? String,
+            case "tool_use":
+                guard let toolId = block["id"] as? String,
                       let toolName = block["name"] as? String,
-                      !seenToolIds.contains(toolId) else {
-                    continue
-                }
-
-                seenToolIds.insert(toolId)
+                      state.toolIndex[toolId] == nil else { continue }
 
                 var input: [String: String] = [:]
-                if let inputDict = block["input"] as? [String: Any] {
-                    for (key, value) in inputDict {
-                        if let strValue = value as? String {
-                            input[key] = strValue
-                        } else if let intValue = value as? Int {
-                            input[key] = String(intValue)
-                        } else if let boolValue = value as? Bool {
-                            input[key] = boolValue ? "true" : "false"
-                        }
+                for (key, value) in block["input"] as? [String: Any] ?? [:] {
+                    if let strValue = value as? String {
+                        input[key] = strValue
+                    } else if let intValue = value as? Int {
+                        input[key] = String(intValue)
+                    } else if let boolValue = value as? Bool {
+                        input[key] = boolValue ? "true" : "false"
                     }
                 }
 
-                let isCompleted = completedToolIds.contains(toolId)
-                let timestamp = json["timestamp"] as? String
-
-                tools.append(SubagentToolInfo(
+                state.toolIndex[toolId] = state.tools.count
+                state.tools.append(SubagentToolCall(
                     id: toolId,
                     name: toolName,
                     input: input,
-                    isCompleted: isCompleted,
-                    timestamp: timestamp
+                    status: state.completedToolIds.contains(toolId) ? .success : .running,
+                    timestamp: (json["timestamp"] as? String).flatMap(isoFormatter.date(from:)) ?? Date()
                 ))
+            default:
+                break
             }
         }
-
-        return tools
     }
 }
 

@@ -656,7 +656,7 @@ private struct StatusLamp: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 2, style: .continuous)
-        TimelineView(.animation(paused: !phase.isActive)) { context in
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: !phase.isActive)) { context in
             let wave = (sin(context.date.timeIntervalSinceReferenceDate * 3.4) + 1) / 2
             Group {
                 if phase == .idle || phase == .ended {
