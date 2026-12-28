@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.karabogadev.crewnotch.sleephelper</string>
+    <key>BundleProgram</key>
+    <string>Contents/MacOS/CrewNotchSleepHelper</string>
+    <key>AssociatedBundleIdentifiers</key>
+    <string>com.karabogadev.CrewNotch</string>
+    <key>MachServices</key>
+    <dict>
+        <key>com.karabogadev.crewnotch.sleephelper</key>
+        <true/>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+</dict>
+</plist>

@@ -82,6 +82,7 @@ struct SettingsView: View {
 private struct GeneralPane: View {
     @ObservedObject private var screens = ScreenSelector.shared
     @ObservedObject private var keepAwake = KeepAwakeController.shared
+    @ObservedObject private var lidSleep = LidSleepBlocker.shared
     @ObservedObject private var updates = UpdateController.shared
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var language = AppLanguage.current
@@ -89,13 +90,20 @@ private struct GeneralPane: View {
     @AppStorage("keepAwakeMaxHours") private var maxHours = 3
     @AppStorage("keepAwakeMinBattery") private var minBattery = 20
     @AppStorage("keepAwakeRequiresAdapter") private var requiresAdapter = true
+    @AppStorage("keepAwakeLidClosed") private var staysAwakeClosed = false
     @AppStorage(FeatureKeys.panelShortcuts) private var panelShortcuts = true
     @AppStorage(FeatureKeys.hideFromScreenSharing) private var hideFromSharing = false
     @AppStorage(FeatureKeys.showInDock) private var showInDock = true
 
+    /// The hours to choose from, plus a saved value from when any hour up to 12 could be set
+    private var timeLimits: [Int] {
+        Set([1, 2, 3, 4, 6, 8, 12, 24, maxHours]).subtracting([0]).sorted()
+    }
+
     private var keepAwakeStatus: String {
         switch keepAwake.state {
-        case .active(let until): return String(localized: "On until \(until.formatted(date: .omitted, time: .shortened))")
+        case .active(let until?): return String(localized: "On until \(until.formatted(date: .omitted, time: .shortened))")
+        case .active(nil): return String(localized: "On, no time limit")
         case .paused(let reason): return String(localized: "Paused: \(reason)")
         case .off: return String(localized: "Off")
         }
@@ -222,16 +230,52 @@ private struct GeneralPane: View {
                         Text(keepAwakeStatus).font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                Stepper("Turn off after \(maxHours) h", value: $maxHours, in: 1...12)
+                Picker("Turn off after", selection: $maxHours) {
+                    ForEach(timeLimits, id: \.self) { hours in
+                        Text(Measurement(value: Double(hours), unit: UnitDuration.hours)
+                            .formatted(.measurement(width: .wide, usage: .asProvided)))
+                            .tag(hours)
+                    }
+                    Divider()
+                    Text("Never").tag(0)
+                }
                 Toggle("Only on power adapter", isOn: $requiresAdapter)
                 Picker("On battery, stop below", selection: $minBattery) {
                     ForEach([10, 20, 30, 50], id: \.self) { Text("\($0)%").tag($0) }
                 }
                 .disabled(requiresAdapter)
+                if LidSleepBlocker.macHasLid {
+                    Toggle(isOn: Binding(get: { staysAwakeClosed }, set: { lidSleep.setEnabled($0) })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Stay awake with the lid closed")
+                            Text(lidSleep.status == .failed
+                                ? "The helper isn't responding. Turn this off and on again."
+                                : "Blocks all sleep while Keep Awake is on, even Sleep in the Apple menu. An administrator allows it once.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    if lidSleep.status == .needsApproval {
+                        HStack {
+                            Text("Allow CrewNotch under Login Items in System Settings.")
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Open System Settings") { SMAppService.openSystemSettingsLoginItems() }
+                        }
+                        .task {
+                            // macOS doesn't tell when it's allowed
+                            while !Task.isCancelled {
+                                try? await Task.sleep(for: .seconds(2))
+                                keepAwake.evaluate()
+                            }
+                        }
+                    }
+                }
             } header: {
                 Text("Keep Awake")
             } footer: {
-                Text("Your Mac stays awake while the display sleeps or the screen is locked. Closing the lid still puts it to sleep.")
+                Text(staysAwakeClosed
+                    ? "Your Mac stays awake while the display sleeps, the screen is locked or the lid is closed. Turn this off before putting it in a bag."
+                    : "Your Mac stays awake while the display sleeps or the screen is locked. Closing the lid still puts it to sleep.")
                     .foregroundStyle(.secondary)
             }
             .onChange(of: maxHours) { keepAwake.setEnabled(keepAwake.isEnabled) }

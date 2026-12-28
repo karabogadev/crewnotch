@@ -10,6 +10,7 @@
 		FDA49F7D2EE11E3C00F9612E /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = FD33FD722EDF32D7002A6548 /* Markdown */; };
 		FDC0A5D10000000000000003 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = FDC0A5D10000000000000002 /* libzstd */; };
 		FDC0A5D10000000000000006 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = FDC0A5D10000000000000005 /* Sparkle */; };
+		FDE3E0000000000000000001 /* CrewNotchSleepHelper in Embed Sleep Helper */ = {isa = PBXBuildFile; fileRef = FDE3E0000000000000000002 /* CrewNotchSleepHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -20,11 +21,43 @@
 			remoteGlobalIDString = FD33FD5C2EDF32D7002A6548;
 			remoteInfo = CrewNotch;
 		};
+		FDE3E0000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FD33FD552EDF32D7002A6548 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FDE3E0000000000000000004;
+			remoteInfo = CrewNotchSleepHelper;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FDE3E0000000000000000005 /* Embed Sleep Helper */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				FDE3E0000000000000000001 /* CrewNotchSleepHelper in Embed Sleep Helper */,
+			);
+			name = "Embed Sleep Helper";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FDE3E0000000000000000006 /* Embed Launch Daemon */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+			);
+			name = "Embed Launch Daemon";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		FD33FD5D2EDF32D7002A6548 /* CrewNotch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CrewNotch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FDE2E0000000000000000001 /* CrewNotchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CrewNotchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDE3E0000000000000000002 /* CrewNotchSleepHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = CrewNotchSleepHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -35,13 +68,38 @@
 			);
 			target = FD33FD5C2EDF32D7002A6548 /* CrewNotch */;
 		};
+		FDE3E0000000000000000007 /* Exceptions for "CrewNotch" folder in "CrewNotchSleepHelper" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Services/Power/SleepHelperProtocol.swift,
+			);
+			target = FDE3E0000000000000000004 /* CrewNotchSleepHelper */;
+		};
+		FDE3E0000000000000000008 /* Exceptions for "SleepHelper" folder in "CrewNotchTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				SleepSwitch.swift,
+			);
+			target = FDE2E0000000000000000003 /* CrewNotchTests */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		FDE3E0000000000000000009 /* Exceptions for "SleepHelper" folder in "Embed Launch Daemon" phase from "CrewNotch" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = FDE3E0000000000000000006 /* Embed Launch Daemon */;
+			membershipExceptions = (
+				com.karabogadev.crewnotch.sleephelper.plist,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FD33FD5F2EDF32D7002A6548 /* CrewNotch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				FD33FD702EDF32D7002A6548 /* Exceptions for "CrewNotch" folder in "CrewNotch" target */,
+				FDE3E0000000000000000007 /* Exceptions for "CrewNotch" folder in "CrewNotchSleepHelper" target */,
 			);
 			path = CrewNotch;
 			sourceTree = "<group>";
@@ -49,6 +107,15 @@
 		FDE2E0000000000000000002 /* CrewNotchTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CrewNotchTests;
+			sourceTree = "<group>";
+		};
+		FDE3E000000000000000000A /* SleepHelper */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FDE3E0000000000000000008 /* Exceptions for "SleepHelper" folder in "CrewNotchTests" target */,
+				FDE3E0000000000000000009 /* Exceptions for "SleepHelper" folder in "Embed Launch Daemon" phase from "CrewNotch" target */,
+			);
+			path = SleepHelper;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -71,6 +138,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FDE3E000000000000000000B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				FD33FD5F2EDF32D7002A6548 /* CrewNotch */,
+				FDE3E000000000000000000A /* SleepHelper */,
 				FDE2E0000000000000000002 /* CrewNotchTests */,
 				FD33FD5E2EDF32D7002A6548 /* Products */,
 			);
@@ -88,6 +163,7 @@
 			children = (
 				FD33FD5D2EDF32D7002A6548 /* CrewNotch.app */,
 				FDE2E0000000000000000001 /* CrewNotchTests.xctest */,
+				FDE3E0000000000000000002 /* CrewNotchSleepHelper */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,10 +178,13 @@
 				FD33FD592EDF32D7002A6548 /* Sources */,
 				FD33FD5A2EDF32D7002A6548 /* Frameworks */,
 				FD33FD5B2EDF32D7002A6548 /* Resources */,
+				FDE3E0000000000000000005 /* Embed Sleep Helper */,
+				FDE3E0000000000000000006 /* Embed Launch Daemon */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				FDE3E000000000000000000C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				FD33FD5F2EDF32D7002A6548 /* CrewNotch */,
@@ -140,6 +219,25 @@
 			productName = CrewNotchTests;
 			productReference = FDE2E0000000000000000001 /* CrewNotchTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FDE3E0000000000000000004 /* CrewNotchSleepHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FDE3E000000000000000000D /* Build configuration list for PBXNativeTarget "CrewNotchSleepHelper" */;
+			buildPhases = (
+				FDE3E000000000000000000E /* Sources */,
+				FDE3E000000000000000000B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				FDE3E000000000000000000A /* SleepHelper */,
+			);
+			name = CrewNotchSleepHelper;
+			productName = CrewNotchSleepHelper;
+			productReference = FDE3E0000000000000000002 /* CrewNotchSleepHelper */;
+			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
 
@@ -190,6 +288,7 @@
 			targets = (
 				FD33FD5C2EDF32D7002A6548 /* CrewNotch */,
 				FDE2E0000000000000000003 /* CrewNotchTests */,
+				FDE3E0000000000000000004 /* CrewNotchSleepHelper */,
 			);
 		};
 /* End PBXProject section */
@@ -226,6 +325,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FDE3E000000000000000000E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -233,6 +339,11 @@
 			isa = PBXTargetDependency;
 			target = FD33FD5C2EDF32D7002A6548 /* CrewNotch */;
 			targetProxy = FDE2E000000000000000000A /* PBXContainerItemProxy */;
+		};
+		FDE3E000000000000000000C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FDE3E0000000000000000004 /* CrewNotchSleepHelper */;
+			targetProxy = FDE3E0000000000000000003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -365,7 +476,7 @@
 				CODE_SIGN_ENTITLEMENTS = CrewNotch/Resources/CrewNotch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = 6Y4KN2T4LL;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -379,7 +490,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.6.2;
+				MARKETING_VERSION = 1.6.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.karabogadev.CrewNotch;
 				PRODUCT_NAME = CrewNotch;
 				REGISTER_APP_GROUPS = YES;
@@ -400,7 +511,7 @@
 				CODE_SIGN_ENTITLEMENTS = CrewNotch/Resources/CrewNotch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = 6Y4KN2T4LL;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -414,7 +525,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.6.2;
+				MARKETING_VERSION = 1.6.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.karabogadev.CrewNotch;
 				PRODUCT_NAME = CrewNotch;
 				REGISTER_APP_GROUPS = YES;
@@ -463,6 +574,40 @@
 			};
 			name = Release;
 		};
+		FDE3E000000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = 6Y4KN2T4LL;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.6.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.karabogadev.crewnotch.sleephelper;
+				PRODUCT_NAME = CrewNotchSleepHelper;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FDE3E0000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = 6Y4KN2T4LL;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.6.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.karabogadev.crewnotch.sleephelper;
+				PRODUCT_NAME = CrewNotchSleepHelper;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -489,6 +634,15 @@
 			buildConfigurations = (
 				FDE2E0000000000000000008 /* Debug */,
 				FDE2E0000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FDE3E000000000000000000D /* Build configuration list for PBXNativeTarget "CrewNotchSleepHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FDE3E000000000000000000F /* Debug */,
+				FDE3E0000000000000000010 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

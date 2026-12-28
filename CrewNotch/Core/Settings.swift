@@ -79,6 +79,7 @@ nonisolated enum AppSettings {
         static let keepAwakeMaxHours = "keepAwakeMaxHours"
         static let keepAwakeMinBattery = "keepAwakeMinBattery"
         static let keepAwakeRequiresAdapter = "keepAwakeRequiresAdapter"
+        static let keepAwakeLidClosed = "keepAwakeLidClosed"
         static let showPlanUsage = "showPlanUsage"
         static let claudeUsageAllowed = "claudeUsageAllowed"
         static let attentionSound = "attentionSound"
@@ -177,7 +178,7 @@ nonisolated enum AppSettings {
         set { defaults.set(newValue, forKey: Keys.keepAwakeEnabled) }
     }
 
-    /// Keep Awake switches itself off after this many hours.
+    /// Keep Awake switches itself off after this many hours; 0 means never.
     static var keepAwakeMaxHours: Int {
         get { defaults.object(forKey: Keys.keepAwakeMaxHours) as? Int ?? 3 }
         set { defaults.set(newValue, forKey: Keys.keepAwakeMaxHours) }
@@ -193,6 +194,12 @@ nonisolated enum AppSettings {
     static var keepAwakeRequiresAdapter: Bool {
         get { defaults.object(forKey: Keys.keepAwakeRequiresAdapter) as? Bool ?? true }
         set { defaults.set(newValue, forKey: Keys.keepAwakeRequiresAdapter) }
+    }
+
+    /// Also stay awake with the lid closed (needs the root helper, see LidSleepBlocker).
+    static var keepAwakeLidClosed: Bool {
+        get { defaults.bool(forKey: Keys.keepAwakeLidClosed) }
+        set { defaults.set(newValue, forKey: Keys.keepAwakeLidClosed) }
     }
 
     // MARK: - Agents

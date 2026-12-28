@@ -3536,6 +3536,64 @@
         }
       }
     },
+    "Allow CrewNotch under Login Items in System Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“系统设置”的“登录项”中允许 CrewNotch。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定の「ログイン項目」で CrewNotch を許可してください。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम सेटिंग्स के लॉगिन आइटम में CrewNotch को अनुमति दें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite CrewNotch en Ítems de inicio, en Ajustes del Sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez CrewNotch dans Ouverture, dans Réglages Système."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita o CrewNotch em Itens de Início, nos Ajustes do Sistema."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları'ndaki Giriş Öğeleri'nde CrewNotch'a izin ver."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите CrewNotch в разделе «Объекты входа» Системных настроек."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح لـ CrewNotch ضمن عناصر تسجيل الدخول في إعدادات النظام."
+          }
+        }
+      }
+    },
     "Allow and don't ask again: %@": {
       "localizations": {
         "ar": {
@@ -5568,6 +5626,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "黑色"
+          }
+        }
+      }
+    },
+    "Blocks all sleep while Keep Awake is on, even Sleep in the Apple menu. An administrator allows it once.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持唤醒开启时阻止一切睡眠，包括苹果菜单中的“睡眠”。需由管理员允许一次。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スリープ防止がオンの間、アップルメニューの「スリープ」も含めてすべてのスリープを止めます。管理者による許可が一度必要です。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जागृत रखें चालू रहने पर हर तरह की स्लीप रोकता है, Apple मेनू की स्लीप भी। एडमिनिस्ट्रेटर को एक बार अनुमति देनी होती है।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquea todo reposo mientras Mantener activo está activado, incluso Reposo en el menú Apple. Un administrador lo permite una vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloque toute suspension tant que Maintenir éveillé est activé, même Suspendre l’activité dans le menu Pomme. Un administrateur l’autorise une fois."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueia todo repouso enquanto Manter Ativo está ativado, até Repousar no menu Apple. Um administrador permite uma vez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyanık Tut açıkken Apple menüsündeki Uyut dahil her türlü uykuyu engeller. Bir yöneticinin bir kez izin vermesi gerekir."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока включено «Не засыпать», блокирует любой сон, даже «Режим сна» в меню Apple. Администратор разрешает это один раз."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنع كل أنواع السكون أثناء تفعيل منع السكون، حتى الإسبات من قائمة Apple. يسمح به المسؤول مرة واحدة."
           }
         }
       }
@@ -12496,6 +12612,64 @@
         }
       }
     },
+    "Keep Awake is on. Agents keep running while the display sleeps. Click to turn off.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持唤醒已开启。显示器睡眠时代理会继续运行。点按以关闭。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スリープ防止はオンです。ディスプレイがスリープしてもエージェントは動作し続けます。クリックするとオフになります。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जागृत रखें चालू है। डिस्प्ले के स्लीप में रहने पर भी एजेंट चलते रहते हैं। बंद करने के लिए क्लिक करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener activo está activado. Los agentes siguen funcionando mientras la pantalla está en reposo. Haz clic para desactivarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenir éveillé est activé. Les agents continuent de tourner pendant la suspension de l’écran. Cliquez pour désactiver."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter Ativo está ativado. Os agentes continuam rodando enquanto a tela repousa. Clique para desativar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyanık Tut açık. Ekran uyurken ajanlar çalışmaya devam eder. Kapatmak için tıkla."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Не засыпать» включено. Агенты продолжают работать, пока дисплей спит. Нажмите, чтобы выключить."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منع السكون مفعّل. يواصل الوكلاء العمل أثناء سكون الشاشة. انقر للإيقاف."
+          }
+        }
+      }
+    },
     "Keep Awake is paused: %@. Click to turn off.": {
       "localizations": {
         "ar": {
@@ -16039,6 +16213,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "开启至 %@"
+          }
+        }
+      }
+    },
+    "On, no time limit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启，无时间限制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オン（時間制限なし）"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चालू, कोई समय सीमा नहीं"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado, sin límite de tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé, sans limite de durée"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativado, sem limite de tempo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık, süre sınırı yok"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включено, без ограничения по времени"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّل، بلا حد زمني"
           }
         }
       }
@@ -23034,6 +23266,64 @@
         }
       }
     },
+    "Stay awake with the lid closed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合上机盖时保持唤醒"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓋を閉じてもスリープしない"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ढक्कन बंद होने पर भी जागृत रहे"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener activo con la tapa cerrada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rester éveillé capot fermé"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permanecer ativo com a tampa fechada"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapak kapalıyken de uyanık kal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не засыпать с закрытой крышкой"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البقاء مستيقظًا والغطاء مغلق"
+          }
+        }
+      }
+    },
     "Stopped after %@": {
       "localizations": {
         "ar": {
@@ -23787,6 +24077,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "收起的刘海始终保持黑色，以便与摄像头区域融为一体。"
+          }
+        }
+      }
+    },
+    "The helper isn't responding. Turn this off and on again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辅助程序没有响应。请关闭后重新打开此选项。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルパーが応答していません。一度オフにしてからオンにしてください。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हेल्पर जवाब नहीं दे रहा है। इसे बंद करके फिर चालू करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El asistente no responde. Desactívalo y vuelve a activarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’assistant ne répond pas. Désactivez puis réactivez cette option."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O auxiliar não está respondendo. Desative e ative novamente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı yanıt vermiyor. Bunu kapatıp yeniden aç."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вспомогательная программа не отвечает. Выключите и снова включите этот параметр."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأداة المساعدة لا تستجيب. أوقف هذا الخيار ثم شغّله مجددًا."
           }
         }
       }
@@ -24605,60 +24953,60 @@
         }
       }
     },
-    "Turn off after %lld h": {
+    "Turn off after": {
       "localizations": {
-        "ar": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "إيقاف بعد %lld س"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactivar tras %lld h"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désactiver après %lld h"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld घंटे बाद बंद करें"
+            "value": "关闭时间"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 時間後にオフ"
+            "value": "オフにするまでの時間"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसके बाद बंद करें"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar tras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver après"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desativar após %lld h"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выключить через %lld ч"
+            "value": "Desativar após"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sa sonra kapat"
+            "value": "Şu süre sonra kapat"
           }
         },
-        "zh-Hans": {
+        "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 小时后关闭"
+            "value": "Выключить через"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف بعد"
           }
         }
       }
@@ -26759,6 +27107,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示器睡眠或屏幕锁定时，你的 Mac 会保持唤醒。合上机盖仍会使其进入睡眠。"
+          }
+        }
+      }
+    },
+    "Your Mac stays awake while the display sleeps, the screen is locked or the lid is closed. Turn this off before putting it in a bag.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示器睡眠、屏幕锁定或合上机盖时，你的 Mac 都会保持唤醒。放入包中之前请先关闭此功能。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディスプレイのスリープ中、画面のロック中、蓋を閉じている間も Mac はスリープしません。バッグに入れる前にオフにしてください。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिस्प्ले के स्लीप में होने, स्क्रीन लॉक होने या ढक्कन बंद होने पर भी आपका Mac जागृत रहता है। बैग में रखने से पहले इसे बंद करें।"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu Mac permanece activo con la pantalla en reposo, bloqueada o con la tapa cerrada. Desactívalo antes de guardarlo en una bolsa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac reste éveillé écran suspendu, verrouillé ou capot fermé. Désactivez cette option avant de le ranger dans un sac."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Mac permanece ativo com a tela em repouso, bloqueada ou com a tampa fechada. Desative antes de colocá-lo na bolsa."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran uyurken, kilitliyken ya da kapak kapalıyken Mac'in uyanık kalır. Çantaya koymadan önce bunu kapat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac не засыпает, когда дисплей спит, экран заблокирован или крышка закрыта. Выключите это, прежде чем убирать Mac в сумку."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى جهاز Mac مستيقظًا أثناء سكون الشاشة أو قفلها أو إغلاق الغطاء. أوقف هذا قبل وضعه في حقيبة."
           }
         }
       }

@@ -21,8 +21,10 @@ struct KeepAwakeButton: View {
 
     private var helpText: String {
         switch controller.state {
-        case .active(let until):
+        case .active(let until?):
             return String(localized: "Keep Awake is on until \(until.formatted(date: .omitted, time: .shortened)). Agents keep running while the display sleeps. Click to turn off.")
+        case .active(nil):
+            return String(localized: "Keep Awake is on. Agents keep running while the display sleeps. Click to turn off.")
         case .paused(let reason):
             return String(localized: "Keep Awake is paused: \(reason). Click to turn off.")
         case .off:

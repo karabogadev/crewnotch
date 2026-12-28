@@ -3,10 +3,11 @@
 //  CrewNotch
 //
 //  Keeps the Mac from idle-sleeping so agents keep working while the
-//  display sleeps or the screen is locked. Closing the lid still sleeps.
+//  display sleeps or the screen is locked. Closing the lid still sleeps,
+//  unless LidSleepBlocker is turned on too.
 //
 //  Safety limits: only on power adapter (optional), released below a
-//  battery threshold, and switched off after a maximum duration.
+//  battery threshold, and switched off after a time limit (optional).
 //
 
 import Combine
@@ -21,7 +22,8 @@ final class KeepAwakeController: ObservableObject {
 
     enum State: Equatable {
         case off
-        case active(until: Date)
+        /// `until` is nil when there is no time limit
+        case active(until: Date?)
         /// Enabled, but a safety limit currently lets the Mac sleep
         case paused(reason: String)
     }
@@ -52,6 +54,11 @@ final class KeepAwakeController: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.evaluate() }
         }
+        NotificationCenter.default.addObserver(
+            forName: Foundation.ProcessInfo.thermalStateDidChangeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.evaluate() }
+        }
         if isEnabled { enabledAt = Date() }
         evaluate()
     }
@@ -68,14 +75,14 @@ final class KeepAwakeController: ObservableObject {
 
     // MARK: - Evaluation
 
-    private func evaluate() {
+    func evaluate() {
         guard isEnabled, let enabledAt else {
             apply(.off)
             return
         }
 
-        let deadline = enabledAt.addingTimeInterval(TimeInterval(AppSettings.keepAwakeMaxHours) * 3600)
-        if Date() >= deadline {
+        let deadline = Self.deadline(enabledAt: enabledAt, maxHours: AppSettings.keepAwakeMaxHours)
+        if let deadline, Date() >= deadline {
             Self.logger.info("Keep Awake reached its time limit")
             AppSettings.keepAwakeEnabled = false
             self.enabledAt = nil
@@ -93,12 +100,21 @@ final class KeepAwakeController: ObservableObject {
         }
     }
 
+    /// When Keep Awake switches itself off; nil when it never does.
+    nonisolated static func deadline(enabledAt: Date, maxHours: Int) -> Date? {
+        maxHours > 0 ? enabledAt.addingTimeInterval(TimeInterval(maxHours) * 3600) : nil
+    }
+
     private func apply(_ newState: State) {
         if case .active = newState {
             holdAssertion()
         } else {
             releaseAssertion()
         }
+        // Blocking all sleep also blocks macOS's own overheating sleep, so
+        // let go in time: a closed Mac may be in a bag.
+        let tooHot = Foundation.ProcessInfo.processInfo.thermalState == .critical
+        LidSleepBlocker.shared.update(wanted: assertionID != 0 && !tooHot)
         if state != newState { state = newState }
     }
 
