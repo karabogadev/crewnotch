@@ -3,6 +3,25 @@
     <channel>
         <title>CrewNotch</title>
         <item>
+            <title>1.6.3</title>
+            <pubDate>Mon, 28 Dec 2026 14:42:54 +0300</pubDate>
+            <link>https://karabogadev.github.io/crewnotch/</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>1.6.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Keep Awake, without limits
+
+- **No time limit.** "Turn off after" now goes up to 24 hours, or **Never**: Keep Awake then stays on until you turn it off.
+- **Stay awake with the lid closed.** Close your MacBook and your agents keep working, on battery and without an external display too. Turn it on in Settings → General → Keep Awake. macOS asks an administrator to allow it once in System Settings.
+- **Off by default, and it cleans up after itself.** It only blocks sleep while Keep Awake is on. Your Mac can sleep again when you turn Keep Awake off, when a battery or time limit is reached, or when CrewNotch quits. It also lets go if the Mac gets critically hot.
+
+While it's on, all sleep is blocked, even Sleep in the Apple menu. Turn it off before you put your Mac in a bag.
+
+]]></description>
+            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.3/CrewNotch-1.6.3.dmg" length="6225780" type="application/octet-stream" sparkle:edSignature="ZeL+5Qy+CLnKG9vBWi1anA2+zDouqUnuzcc2EV8hxbhGQa2++cLJrbzFCu5AUWsUi4uS1FCaOe2MKv8BMItADg=="/>
+        </item>
+        <item>
             <title>1.6.2</title>
             <pubDate>Thu, 24 Dec 2026 22:43:07 +0300</pubDate>
             <link>https://karabogadev.github.io/crewnotch/</link>
@@ -34,30 +53,6 @@
 
 ]]></description>
             <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.1/CrewNotch-1.6.1.dmg" length="6143368" type="application/octet-stream" sparkle:edSignature="dFKgHTBFiY9Av+hXUGC3xzIUN3zolgnur3lVG+E3jUGge2Ltp9K4jxCrXQuFx63qpSI8UuxJXqPcvBJgMuuDDQ=="/>
-        </item>
-        <item>
-            <title>1.6.0</title>
-            <pubDate>Wed, 23 Dec 2026 23:06:16 +0300</pubDate>
-            <link>https://karabogadev.github.io/crewnotch/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>18</sparkle:version>
-            <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Auto-approve
-
-Tired of clicking Allow? There's a new shield at the top left of the notch panel.
-
-- **One click, no more prompts.** While it's on, CrewNotch allows every Claude Code, Codex and OpenCode request right away, and anything already waiting too. No sound, no "needs you".
-- **It really means every request.** Risky shell commands such as `rm -rf`, force-pushes and `sudo` are allowed as well, in every session and every terminal. The shield stays amber while it's on, and it stays on until you turn it off, even after a restart.
-- **Your input is still yours.** Questions from Claude Code and plans to review wait for you as before. Deny rules in Claude Code's own settings still apply.
-- **Off by default.** Nothing changes until you click the shield.
-
-## Fixes
-
-- In a narrow panel on a MacBook, the status at the top left now stays clear of the camera.
-
-]]></description>
-            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.0/CrewNotch-1.6.0.dmg" length="6120624" type="application/octet-stream" sparkle:edSignature="vQZnNEE/LDmKzjYwnnD70xpSHFmPpLzac+22mvex3cDEtmIyz8+frMqlrL2eoZ7MKl4ylSu4DmrFt/+u1UCVCw=="/>
         </item>
     </channel>
 </rss>
