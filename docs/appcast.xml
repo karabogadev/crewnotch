@@ -3,6 +3,26 @@
     <channel>
         <title>CrewNotch</title>
         <item>
+            <title>1.6.4</title>
+            <pubDate>Tue, 29 Dec 2026 18:47:36 +0300</pubDate>
+            <link>https://karabogadev.github.io/crewnotch/</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>1.6.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## OpenCode 2
+
+- **Works with OpenCode 2.** Version 2 no longer runs plugins made for version 1, so its sessions never reached the notch. CrewNotch now installs a plugin for each version, and OpenCode 1 keeps working.
+- **Approve from the notch.** Allow, always allow or deny OpenCode's requests, including those of its subagents. What `opencode --auto` approves by itself stays out of your way.
+- **See when it needs you.** Questions show up in the notch until you answer them in the terminal.
+- **Fixed:** outside a Git repository, OpenCode 1 sessions showed `/` as their folder.
+
+Already connected OpenCode? Just update. Otherwise connect it in Settings → Agents. OpenCode 2 loads the plugin right away; restart OpenCode 1 once.
+
+]]></description>
+            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.4/CrewNotch-1.6.4.dmg" length="6239214" type="application/octet-stream" sparkle:edSignature="Bl1Ma9XhliyUY1UQUJ14oXXnMrREnDjXEAwPKTqNecd7ALXKMx5iLJffNmFV/uhdrC6CTSGGPgig6v15u49XDA=="/>
+        </item>
+        <item>
             <title>1.6.3</title>
             <pubDate>Mon, 28 Dec 2026 14:42:54 +0300</pubDate>
             <link>https://karabogadev.github.io/crewnotch/</link>
@@ -37,22 +57,6 @@ While it's on, all sleep is blocked, even Sleep in the Apple menu. Turn it off b
 
 ]]></description>
             <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.2/CrewNotch-1.6.2.dmg" length="6149161" type="application/octet-stream" sparkle:edSignature="tC3BHGmx4Cn5s0ugG2UHF68khiEhAPFvmShsOBk+LC1IO7uHUa92zivY2PVgxVdjfvpqStQcHXChue5NHm+CCA=="/>
-        </item>
-        <item>
-            <title>1.6.1</title>
-            <pubDate>Wed, 23 Dec 2026 23:56:56 +0300</pubDate>
-            <link>https://karabogadev.github.io/crewnotch/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/karabogadev/crewnotch/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Fixes
-
-- **The arrow opens your agent again.** The arrow on a session, a double-click on its row and a click on a "Finished" banner could do nothing, because macOS turned the request down while CrewNotch was in the background. They now bring the agent's app or terminal forward every time, including DeepSeek Harness and Cursor.
-- **Rex is supported.** For agents running in the Rex terminal, the arrow brings Rex forward and goes straight to the agent's own tab and pane. macOS asks once whether CrewNotch may control Rex; allow it so CrewNotch can choose the tab.
-
-]]></description>
-            <enclosure url="https://github.com/karabogadev/crewnotch/releases/download/v1.6.1/CrewNotch-1.6.1.dmg" length="6143368" type="application/octet-stream" sparkle:edSignature="dFKgHTBFiY9Av+hXUGC3xzIUN3zolgnur3lVG+E3jUGge2Ltp9K4jxCrXQuFx63qpSI8UuxJXqPcvBJgMuuDDQ=="/>
         </item>
     </channel>
 </rss>
