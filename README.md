@@ -54,7 +54,7 @@ You run Claude Code in one terminal, Codex in another, Cursor and Antigravity in
 | **Gemini CLI** | Hooks in `~/.gemini/settings.json` | ✓ | | |
 | **Antigravity** (app and IDE) | A named hook in `~/.gemini/config/hooks.json` | ✓ | | ✓ |
 | **DeepSeek Harness** | Reads its session logs, nothing installed | ✓ | | |
-| **OpenCode** | A small plugin in `~/.config/opencode/plugin/` | ✓ | ✓ | ✓ (Go) |
+| **OpenCode** (1 and 2) | Small plugins in `~/.config/opencode/plugins/` | ✓ | ✓ | ✓ (Go) |
 | **Copilot CLI** | Its own file in `~/.copilot/hooks/` | ✓ | | ✓ |
 | **Grok** | Its own file in `~/.grok/hooks/` | ✓ | | ✓ |
 | **Kiro** | Its own file in `~/.kiro/hooks/` (v3 engine) | ✓ | | ✓ |
@@ -140,7 +140,7 @@ Codex asks you to review new hooks the next time it starts. Choose **Trust all a
 <details>
 <summary><strong>Antigravity or OpenCode doesn't show up</strong></summary>
 
-Both load hooks and plugins at startup. Quit and reopen the app after connecting it.
+Antigravity and OpenCode 1 load hooks and plugins at startup. Quit and reopen them after connecting. If OpenCode 2 doesn't show up, update CrewNotch and connect it again.
 </details>
 
 <details>
