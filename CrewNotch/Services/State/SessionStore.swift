@@ -140,9 +140,10 @@ actor SessionStore {
         let isBackground = Self.backgroundEvents.contains(event.event)
             && (session.phase == .waitingForInput || session.phase == .idle)
 
-        session.pid = event.pid
+        // OpenCode 2 reports work and terminal separately: an event without a pid keeps the known one.
         // Listing every process is too slow to repeat for an agent already placed
         if let pid = event.pid, pid != known?.pid {
+            session.pid = pid
             let tree = ProcessTreeBuilder.shared.buildTree()
             session.isInTmux = ProcessTreeBuilder.shared.isInTmux(pid: pid, tree: tree)
         }
@@ -1176,6 +1177,10 @@ actor SessionStore {
                     removedSession = true
                     continue
                 }
+            } else if Self.isAbandoned(session) {
+                removeSession(sessionId)
+                removedSession = true
+                continue
             }
 
             let needsSync: Bool
@@ -1193,6 +1198,14 @@ actor SessionStore {
         if removedSession {
             publishState()
         }
+    }
+
+    /// OpenCode 2 sessions run in its background server and can outlive their
+    /// terminal, or never have one, so no process tells when one is over. It
+    /// goes once its last turn is done and it has been quiet for a while.
+    nonisolated static func isAbandoned(_ session: SessionState, now: Date = Date()) -> Bool {
+        session.agent == .opencode && session.pid == nil && !session.phase.isInTurn
+            && now.timeIntervalSince(session.lastActivity) > 10 * 60
     }
 
     /// Check if a process is still running

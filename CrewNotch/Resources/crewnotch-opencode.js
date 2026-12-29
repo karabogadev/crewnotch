@@ -1,4 +1,4 @@
-// CrewNotch plugin for OpenCode.
+// CrewNotch plugin for OpenCode 1. OpenCode 2 loads the crewnotch folder instead.
 // Reports session state (working, finished, needs you) to the CrewNotch app
 // over its local Unix socket. It only observes: if CrewNotch isn't running,
 // events are dropped silently and OpenCode is unaffected.
@@ -9,7 +9,7 @@ import { lstatSync, readFileSync, statSync } from "node:fs"
 import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 
-const SOCKET_PATH = join(homedir(), ".crewnotch", "crewnotch.sock")
+const SOCKET_PATH = process.env.CREWNOTCH_SOCKET || join(homedir(), ".crewnotch", "crewnotch.sock")
 
 // Only talk to a socket owned by this user, so nobody else can pose as CrewNotch.
 const socketIsTrusted = () => {
@@ -42,8 +42,9 @@ const gitBranch = (dir) => {
   return undefined
 }
 
-export const CrewNotch = async ({ client, directory, worktree, serverUrl }) => {
-  const cwd = worktree || directory || process.cwd()
+const server = async ({ client, directory, worktree, serverUrl }) => {
+  // Outside a git repo the worktree is "/"
+  const cwd = (worktree !== "/" && worktree) || directory || process.cwd()
   const childSessions = new Set()
 
   const stateFor = (sessionID, event, status, fields) => ({
@@ -236,3 +237,6 @@ export const CrewNotch = async ({ client, directory, worktree, serverUrl }) => {
     },
   }
 }
+
+// OpenCode 2 loads this file too and reports one without `setup` as broken.
+export default { id: "crewnotch-v1", server, setup() {} }
